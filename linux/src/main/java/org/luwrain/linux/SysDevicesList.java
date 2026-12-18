@@ -25,13 +25,13 @@ public final class SysDevicesList
     {
 	requireNonNull(props, "props can't be null");
 	this.props = props;
-	final File pciidsFile = props.getFileProperty("luwrain.linux.pciids");
+	final File pciidsFile = null;//FIXME: props.getFileProperty("luwrain.linux.pciids");
 	if (pciidsFile != null)
 	pciIds.load(pciidsFile);
-	this.sysBlockDir = props.getFileProperty("luwrain.linux.sysblockdir");
+	this.sysBlockDir = null; //FIXME: props.getFileProperty("luwrain.linux.sysblockdir");
 	if (sysBlockDir == null)
 	    Log.warning(LOG_COMPONENT, "no \'luwrain.linux.sysblockdir\' property");
-	this.pciDevDir = props.getFileProperty("luwrain.linux.pcidevdir");
+	this.pciDevDir = null; //FIXME: props.getFileProperty("luwrain.linux.pcidevdir");
 	if (pciDevDir == null)
 	    Log.warning(LOG_COMPONENT, "no \'luwrain.linux.pcidevdir\' property");
     }

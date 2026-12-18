@@ -82,7 +82,7 @@ public final class Extension extends EmptyExtension
     {
 	requireNonNull(luwrain, "luwrain can't be null");
 	this.scriptCore = new ScriptCore(luwrain, new org.luwrain.linux.script.Bindings(luwrain));
-	final File scriptsDir = luwrain.getFileProperty(Luwrain.PROP_DIR_JS);
+	final File scriptsDir = new File(luwrain.getDir("JS"));
 	if (scriptsDir == null || !scriptsDir.exists() || !scriptsDir.isDirectory())
 	    return;
 	final File[] scripts = scriptsDir.listFiles();
